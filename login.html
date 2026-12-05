@@ -1,83 +1,71 @@
 <!DOCTYPE html>
-<script>
-  function handleLogin(event) {
-    event.preventDefault(); 
-    window.location.href = 'home.html';
-  }
-</script>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FabriCycle - Welcome</title>
   <style>
     :root {
-      --bg-warm: #f1ede4;          
-      --card-bg: #C8A07A;          
-      --input-bg: #F4EFE6;        
-      --primary-brown: #3E2723;   
-      --terracotta: #7A3B2E;       
-      --sage-green: #6C7A4A ;     
-      --sage-hover: #c0dd8fb9;
-      --text-main: #2C1D11;      
-      --text-muted: #6B5B52;       
-        
+      --bg-warm: #f1ede4;
+      --card-bg: #c8a07a;
+      --input-bg: #f4efe6;
+      --border-warm: #d8c7b0;
+      --primary-brown: #3e2723;
+      --terracotta: #7a3b2e;
+      --sage-green: #6c7a4a;
+      --sage-hover: #58643c;
+      --text-main: #2c1d11;
+      --text-muted: #5e4c42;
     }
-
 
     * {
       box-sizing: border-box;
-      margin: Connecting creators and sustainable textile communities everywhere0;
+      margin: 0;
       padding: 0;
       font-family: Georgia, 'Times New Roman', serif;
     }
-    
+
     body {
-  background-color: var(--bg-warm); /* #EFECE6 */
-  
-  background-image: 
-    radial-gradient(circle at 15% 20%, rgba(170, 206, 108, 0.25) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(122, 59, 46, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 50% 50%, rgba(227, 217, 204, 0.6) 0%, transparent 60%);
-  color: var(--text-main);
-  min-height: 100vh;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  overflow: hidden;
-}
-    
-    .auth-container 
-    {
-        
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-warm);
-    border-radius: 32px;  
-    padding: 2.5rem 3rem;
-     width: 100%;
-  max-width: 420px; /* Kept compact to remove empty side whitespace */
-  box-shadow: 0 12px 35px rgba(62, 39, 35, 0.12);
-}
+      background-color: var(--bg-warm);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(170, 206, 108, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(122, 59, 46, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(227, 217, 204, 0.6) 0%, transparent 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .auth-container {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 32px;
+      padding: 2.5rem 2.25rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 12px 35px rgba(62, 39, 35, 0.12);
+    }
 
     .brand-header {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .brand-header h1 {
       font-size: 2.3rem;
       color: var(--primary-brown);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
       font-weight: bold;
     }
 
     .brand-header p {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-style: italic;
-      font-family: sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     .tab-switch {
@@ -85,7 +73,7 @@
       background: var(--bg-warm);
       padding: 5px;
       border-radius: 8px;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.6rem;
       border: 1px solid var(--border-warm);
     }
 
@@ -94,7 +82,7 @@
       padding: 0.7rem;
       border: none;
       background: none;
-      font-family: sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--text-muted);
@@ -105,13 +93,13 @@
 
     .tab-btn.active {
       background: var(--sage-green);
-      color: #F4EFE6;
+      color: #f4efe6;
     }
 
     .auth-form {
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
+      gap: 1.15rem;
     }
 
     .form-group {
@@ -121,7 +109,7 @@
     }
 
     .form-group label {
-      font-family: sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--primary-brown);
@@ -133,7 +121,8 @@
       border: 1px solid var(--border-warm);
       padding: 0.8rem;
       border-radius: 6px;
-      font-size: 1rem;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.98rem;
       color: var(--text-main);
       outline: none;
     }
@@ -153,23 +142,23 @@
       border: 1px solid var(--border-warm);
       padding: 0.8rem;
       border-radius: 6px;
-      font-family: sans-serif;
-      font-size: 1rem;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.98rem;
       color: var(--primary-brown);
       font-weight: 600;
     }
 
     .submit-btn {
       background-color: var(--sage-green);
-      color: #F4EFE6;
+      color: #f4efe6;
       border: none;
       padding: 0.9rem;
       border-radius: 6px;
-      font-family: sans-serif;
-      font-size: 1.05rem;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 1.02rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 0.4rem;
+      margin-top: 0.35rem;
       transition: background 0.2s ease;
     }
 
@@ -177,14 +166,6 @@
       background-color: var(--sage-hover);
     }
 
-    .footer-note {
-      text-align: center;
-      margin-top: 1.5rem;
-      font-family: sans-serif;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    
     .hidden {
       display: none;
     }
@@ -195,12 +176,13 @@
   <div class="auth-container">
     <div class="brand-header">
       <h1>FabriCycle</h1>
+      <p>Connecting creators and sustainable textile communities</p>
     </div>
 
     <!-- Toggle between Mobile OTP & Email Login -->
     <div class="tab-switch">
-      <button class="tab-btn active" onclick="switchMethod('phone')">Mobile OTP</button>
-      <button class="tab-btn" onclick="switchMethod('email')">Email Login</button>
+      <button type="button" class="tab-btn active" onclick="switchMethod('phone')">Mobile OTP</button>
+      <button type="button" class="tab-btn" onclick="switchMethod('email')">Email Login</button>
     </div>
 
     <!-- Mobile OTP Form -->
@@ -214,15 +196,15 @@
       </div>
 
       <div class="form-group">
-        <label for="username">Your Name / Brand Name:</label>
-        <input type="text" id="username" placeholder="e.g. enter your name" required />
+        <label for="usernamePhone">Your Name / Brand Name:</label>
+        <input type="text" id="usernamePhone" placeholder="e.g. enter your name" required />
       </div>
 
       <div class="form-group">
         <label for="phone">Mobile Number</label>
         <div class="phone-input-group">
           <span class="prefix">+91</span>
-          <input type="tel" id="phone" placeholder="98765 43210" pattern="[0-9]{10}" required style="flex: 1;">
+          <input type="tel" id="phone" placeholder="98765 43210" pattern="[0-9]{10}" required style="flex: 1;" />
         </div>
       </div>
 
@@ -234,24 +216,24 @@
       <div class="form-group">
         <label for="userRoleEmail">Account Type:</label>
         <select id="userRoleEmail">
-          <option value="individual">Individual </option>
-          <option value="business">Business </option>
+          <option value="individual">Individual</option>
+          <option value="business">Business</option>
         </select>
       </div>
-     
-<div class="form-group">
-  <label for="username">Your Name / Brand Name:</label>
-  <input type="text" id="username" placeholder="e.g. enter your name" required />
-</div>
+
+      <div class="form-group">
+        <label for="usernameEmail">Your Name / Brand Name:</label>
+        <input type="text" id="usernameEmail" placeholder="e.g. enter your name" required />
+      </div>
 
       <div class="form-group">
         <label for="email">Email Address</label>
-        <input type="email" id="email" placeholder="name@example.com" required>
+        <input type="email" id="email" placeholder="name@example.com" required />
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="••••••••" required>
+        <input type="password" id="password" placeholder="••••••••" required />
       </div>
 
       <button type="submit" class="submit-btn">Sign In</button>
@@ -277,34 +259,48 @@
       }
     }
 
-   function handleAuth(event, method) {
-  event.preventDefault();
-
-  if (method === 'phone') {
-    const username = document.getElementById('username').value;
-    const phone = document.getElementById('phone').value;
-    localStorage.setItem('fabriCycleUser', `+91 ${phone}`);
-    localStorage.setItem('fabriCycleUser', username);
-    alert(`OTP code sent to +91 ${phone}!`);
-    alert(`Welcome to FabriCycle, ${username}!`);
-    window.location.href = 'home.html';
-    
-  } else {
-    const username = document.getElementById('username').value;
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const existingPassword = localStorage.getItem(`pass_${email}`);
-    if (existingPassword && existingPassword !== password) {
-      alert("⚠️ Incorrect password for this email address! Please try again.");
-      return;
+    function ensurePointsInitialized() {
+      if (!localStorage.getItem('fabricycle_points')) {
+        localStorage.setItem('fabricycle_points', '100');
+      }
     }
-    // Save user credentials and display name
-    localStorage.setItem(`pass_${email}`, password);
-    localStorage.setItem('fabriCycleUser', username); // Stores the user's name
-    alert(`Welcome to FabriCycle, ${username}!`);
-    window.location.href = 'home.html';
-  }
-}
+
+    function handleAuth(event, method) {
+      event.preventDefault();
+      ensurePointsInitialized();
+
+      if (method === 'phone') {
+        const username = document.getElementById('usernamePhone').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const role = document.getElementById('userRolePhone').value;
+
+        localStorage.setItem('fabriCycleUser', username);
+        localStorage.setItem('fabriCycleRole', role);
+        localStorage.setItem('fabriCyclePhone', `+91 ${phone}`);
+
+        alert(`OTP code sent to +91 ${phone}!\nWelcome to FabriCycle, ${username}!`);
+        window.location.href = 'home.html';
+      } else {
+        const username = document.getElementById('usernameEmail').value.trim();
+        const email = document.getElementById('email').value.trim().toLowerCase();
+        const password = document.getElementById('password').value;
+        const role = document.getElementById('userRoleEmail').value;
+
+        const existingPassword = localStorage.getItem(`pass_${email}`);
+        if (existingPassword && existingPassword !== password) {
+          alert('⚠️ Incorrect password for this email address! Please try again.');
+          return;
+        }
+
+        localStorage.setItem(`pass_${email}`, password);
+        localStorage.setItem('fabriCycleUser', username);
+        localStorage.setItem('fabriCycleRole', role);
+        localStorage.setItem('fabriCycleEmail', email);
+
+        alert(`Welcome to FabriCycle, ${username}!`);
+        window.location.href = 'home.html';
+      }
+    }
   </script>
 </body>
 </html>

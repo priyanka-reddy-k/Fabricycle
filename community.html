@@ -690,6 +690,7 @@
   <script>
     let userPoints = parseInt(localStorage.getItem('fabricycle_points')) || 100;
     const currentUsername = localStorage.getItem('fabriCycleUser') || "You";
+    const COMMUNITY_STORAGE_KEY = 'fabricycle_community_posts';
     const POINTS_PER_UPVOTE = 10;
     const POINTS_FOR_BEST_SUGGESTION = 25;
 
@@ -703,9 +704,17 @@
     ];
     const wheelColors = ["#C8A07A", "#6C7A4A", "#7A3B2E", "#B59573", "#8D9B6A", "#9E5A4B"];
 
-    let posts = [];
+    let posts = JSON.parse(localStorage.getItem(COMMUNITY_STORAGE_KEY) || '[]');
     let pendingImagesDataUrl = [];
     let currentRotation = 0;
+
+    function savePosts() {
+      try {
+        localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(posts));
+      } catch (err) {
+        console.warn("Could not save community posts to localStorage:", err);
+      }
+    }
 
     function updatePointsUI() {
       document.getElementById('userPoints').textContent = userPoints;
@@ -752,6 +761,7 @@
 
       // 0 points for posting a scrap
       posts.unshift(newPost);
+      savePosts();
       document.getElementById('scrapForm').reset();
       pendingImagesDataUrl = [];
       document.getElementById('previewsContainer').innerHTML = "";
@@ -774,6 +784,7 @@
           votes: 0,
           voted: false
         });
+        savePosts();
         input.value = "";
         renderFeed();
       }
@@ -800,6 +811,7 @@
         userPoints = Math.max(0, userPoints - POINTS_PER_UPVOTE);
       }
 
+      savePosts();
       updatePointsUI();
       renderFeed();
     }
@@ -822,6 +834,7 @@
         userPoints += POINTS_FOR_BEST_SUGGESTION;
       }
 
+      savePosts();
       updatePointsUI();
       renderFeed();
     }
@@ -1007,6 +1020,7 @@
       }
 
       posts = posts.filter(p => p.id !== postId);
+      savePosts();
       renderFeed();
     }
 
@@ -1037,6 +1051,7 @@
       }
 
       post.suggestions = post.suggestions.filter(s => s.id !== suggestionId);
+      savePosts();
       renderFeed();
     }
 

@@ -688,11 +688,18 @@
   </footer>
 
   <script>
-    let userPoints = parseInt(localStorage.getItem('fabricycle_points')) || 100;
+    const POINTS_MAP_KEY = 'fabricycle_points_by_user';
     const currentUsername = localStorage.getItem('fabriCycleUser') || "You";
     const COMMUNITY_STORAGE_KEY = 'fabricycle_community_posts';
     const POINTS_PER_UPVOTE = 10;
     const POINTS_FOR_BEST_SUGGESTION = 25;
+
+    let pointsByUser = JSON.parse(localStorage.getItem(POINTS_MAP_KEY) || '{}');
+    if (typeof pointsByUser[currentUsername] !== 'number') {
+      const legacyPoints = parseInt(localStorage.getItem('fabricycle_points'), 10);
+      pointsByUser[currentUsername] = Number.isNaN(legacyPoints) ? 100 : legacyPoints;
+    }
+    let userPoints = pointsByUser[currentUsername];
 
     const wheelRewards = [
       "Reward 1",
@@ -716,9 +723,20 @@
       }
     }
 
+    function addPointsForUser(username, delta) {
+      const current = typeof pointsByUser[username] === 'number' ? pointsByUser[username] : 100;
+      pointsByUser[username] = Math.max(0, current + delta);
+      localStorage.setItem(POINTS_MAP_KEY, JSON.stringify(pointsByUser));
+      if (username === currentUsername) {
+        userPoints = pointsByUser[username];
+      }
+    }
+
     function updatePointsUI() {
-      document.getElementById('userPoints').textContent = userPoints;
+      pointsByUser[currentUsername] = userPoints;
+      localStorage.setItem(POINTS_MAP_KEY, JSON.stringify(pointsByUser));
       localStorage.setItem('fabricycle_points', userPoints);
+      document.getElementById('userPoints').textContent = userPoints;
       document.getElementById('spinBtn').disabled = userPoints < 50;
     }
 
@@ -804,11 +822,11 @@
       if (!suggestion.voted) {
         suggestion.votes += 1;
         suggestion.voted = true;
-        userPoints += POINTS_PER_UPVOTE;
+        addPointsForUser(suggestion.author, POINTS_PER_UPVOTE);
       } else {
         suggestion.votes -= 1;
         suggestion.voted = false;
-        userPoints = Math.max(0, userPoints - POINTS_PER_UPVOTE);
+        addPointsForUser(suggestion.author, -POINTS_PER_UPVOTE);
       }
 
       savePosts();
@@ -825,13 +843,16 @@
 
       if (post.bestSuggestionId === suggestionId) {
         post.bestSuggestionId = null;
-        userPoints = Math.max(0, userPoints - POINTS_FOR_BEST_SUGGESTION);
+        addPointsForUser(suggestion.author, -POINTS_FOR_BEST_SUGGESTION);
       } else {
         if (post.bestSuggestionId !== null) {
-          userPoints = Math.max(0, userPoints - POINTS_FOR_BEST_SUGGESTION);
+          const prevBest = post.suggestions.find(s => s.id === post.bestSuggestionId);
+          if (prevBest) {
+            addPointsForUser(prevBest.author, -POINTS_FOR_BEST_SUGGESTION);
+          }
         }
         post.bestSuggestionId = suggestionId;
-        userPoints += POINTS_FOR_BEST_SUGGESTION;
+        addPointsForUser(suggestion.author, POINTS_FOR_BEST_SUGGESTION);
       }
 
       savePosts();
@@ -1046,7 +1067,7 @@
       }
 
       if (pointsToRefund > 0) {
-        userPoints = Math.max(0, userPoints - pointsToRefund);
+        addPointsForUser(suggestion.author, -pointsToRefund);
         updatePointsUI();
       }
 

@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FabriCycle - Marketplace</title>
+  <style>
+    :root {
+      --bg-page: #f8f5ee;
+      --bg-nav: #ebe3d2;
+      --bg-card: #f2eadb;
+      --bg-input: #faf7f0;
+      --border-soft: #dfd3be;
+      --primary: #7c3626;
+      --primary-hover: #5e271b;
+      --sage: #6b7c59;
+      --text-dark: #3e2723;
+      --text-muted: #6d5c54;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'Georgia', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.98rem;
+      padding-bottom: 2px;
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      font-weight: 600;
+    }
+
+    .points-pill {
+      background-color: #faf7f0;
+      border: 1px solid var(--border-soft);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .profile-pill {
+      background-color: #faf7f0;
+      border: 1px solid var(--border-soft);
+      padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--sage);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Main Marketplace Container */
+    .market-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+
+    .market-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .market-top h1 {
+      font-family: 'Georgia', serif;
+      font-size: 2.2rem;
+    }
+
+    .market-top p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.2rem;
+    }
+
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dark);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .view-btn.active {
+      background-color: var(--sage);
+      color: #fff;
+    }
+
+    .listing-count {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.72rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Search & Filter Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      background-color: var(--bg-input);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      color: var(--text-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sort-select {
+      padding: 0.58rem 0.95rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      background-color: var(--bg-input);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Listing Grid */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background-color: var(--bg-card);
+      border: 1px dashed #cbbba0;
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    .listing-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(62, 39, 35, 0.05);
+    }
+
+    .listing-card.archived-card {
+      opacity: 0.9;
+      background-color: #ede5d5;
+    }
+
+    .listing-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .listing-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .listing-tags {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-material {
+      background-color: #e6efe2;
+      color: #2f3e24;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .tag-qty {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .tag-archived {
+      background-color: #e3d6c3;
+      color: #5c3c2e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .listing-title {
+      font-family: 'Georgia', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .listing-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      flex: 1;
+    }
+
+    .listing-seller {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .archive-meta {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .listing-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .listing-price {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-claim {
+      background-color: var(--sage);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-restore {
+      background-color: var(--bg-input);
+      color: var(--text-dark);
+      border: 1px solid var(--border-soft);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-delete {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--border-soft);
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-delete:hover {
+      background-color: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Right Slide-Over Sidebar: List Your Scraps */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(62, 39, 35, 0.38);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .sidebar-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .right-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 450px;
+      height: 100vh;
+      background-color: var(--bg-page);
+      border-left: 1px solid var(--border-soft);
+      box-shadow: -8px 0 28px rgba(62, 39, 35, 0.14);
+      z-index: 210;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .right-sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-header h2 {
+      font-family: 'Georgia', serif;
+      font-size: 1.45rem;
+    }
+
+    .close-sidebar-btn {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      color: var(--text-dark);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .sidebar-content {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .sidebar-note {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .field-group label {
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      padding: 0.68rem 0.85rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background-color: var(--bg-input);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+    }
+
+    .field-group textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .photo-dropzone {
+      border: 2px dashed #cbbba0;
+      border-radius: 12px;
+      background-color: var(--bg-input);
+      padding: 1.15rem;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .photo-preview {
+      max-height: 130px;
+      border-radius: 8px;
+      margin-top: 0.65rem;
+      display: none;
+      object-fit: cover;
+    }
+
+    .submit-listing-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.82rem 1.4rem;
+    }
+
+    .saved-banner {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background-color: #e6efe2;
+      border: 1px solid var(--sage);
+      color: #2f3e24;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 1rem 1.2rem;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checkout-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(62, 39, 35, 0.45);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .checkout-backdrop.open {
+      display: flex;
+    }
+
+    .checkout-modal {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(62, 39, 35, 0.2);
+      overflow: hidden;
+    }
+
+    .checkout-header {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .checkout-header h3 {
+      font-family: 'Georgia', serif;
+      font-size: 1.25rem;
+    }
+
+    .checkout-body {
+      padding: 1.4rem;
+    }
+
+    .checkout-summary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.92rem;
+    }
+
+    .checkout-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .checkout-actions {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: flex-end;
+      margin-top: 1.2rem;
+    }
+
+    .btn-cancel {
+      background-color: var(--bg-input);
+      color: var(--text-dark);
+      border: 1px solid var(--border-soft);
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="home.html" class="brand">FabriCycle</a>
+    <div class="nav-right">
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="marketplace.html" class="nav-link active">Marketplace</a>
+      <a href="community.html" class="nav-link">Community</a>
+      <div class="points-pill">✨ <span id="userPoints">100</span> pts</div>
+      <div class="profile-pill">
+        <span class="avatar-circle" id="userInitial">G</span>
+        <span id="userName">Guest Creator</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Explore Marketplace Main Area -->
+  <main class="market-container">
+    <div class="market-top">
+      <div>
+        <h1 id="sectionHeading">Explore Marketplace</h1>
+        <p id="sectionSubtext">Buy or claim fabric scraps listed by creators and workshops.</p>
+      </div>
+      <div class="top-actions">
+        <div class="view-toggle" role="group" aria-label="Marketplace view">
+          <button type="button" id="activeViewBtn" class="view-btn active" onclick="setViewMode('active')">
+            Active
+          </button>
+          <button type="button" id="archiveViewBtn" class="view-btn" onclick="setViewMode('archive')">
+            Archive (<span id="archiveCount">0</span>)
+          </button>
+        </div>
+        <span id="listingCount" class="listing-count">0 listings</span>
+        <button type="button" class="btn-primary" onclick="setSidebarOpen(true)">
+          + List Your Scraps
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search scraps by title, material, or description..."
+        oninput="renderMarketplace()"
+      />
+      <div class="filter-pills">
+        <button type="button" class="filter-btn active" onclick="selectMaterial('All', this)">All</button>
+        <button type="button" class="filter-btn" onclick="selectMaterial('Free', this)">Free Only</button>
+        <button type="button" class="filter-btn" onclick="selectMaterial('Cotton', this)">Cotton</button>
+        <button type="button" class="filter-btn" onclick="selectMaterial('Silk', this)">Silk</button>
+        <button type="button" class="filter-btn" onclick="selectMaterial('Denim', this)">Denim</button>
+        <button type="button" class="filter-btn" onclick="selectMaterial('Linen', this)">Linen</button>
+        <button type="button" class="filter-btn" onclick="selectMaterial('Other', this)">Other</button>
+      </div>
+      <select id="sortSelect" class="sort-select" aria-label="Sort listings" onchange="renderMarketplace()">
+        <option value="newest">Newest First</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div id="listingsGrid" class="listings-grid"></div>
+  </main>
+
+  <!-- Right Toggle Sidebar: List Your Scraps -->
+  <div id="sidebarOverlay" class="sidebar-overlay" onclick="setSidebarOpen(false)"></div>
+
+  <aside id="rightSidebar" class="right-sidebar" aria-label="List Your Scraps">
+    <div class="sidebar-header">
+      <h2>List Your Scraps</h2>
+      <button type="button" class="close-sidebar-btn" onclick="setSidebarOpen(false)" aria-label="Close">✕</button>
+    </div>
+
+    <div class="sidebar-content">
+      <p class="sidebar-note">Put your fabric scraps up for sale or free giveaway. Submitted items appear in the marketplace right away.</p>
+
+      <form id="listScrapForm" onsubmit="submitScrapListing(event)">
+        <div class="field-group">
+          <label for="scrapTitle">Fabric Title *</label>
+          <input type="text" id="scrapTitle" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="scrapMaterial">Material *</label>
+            <select id="scrapMaterial" required>
+              <option value="Cotton">Cotton</option>
+              <option value="Silk">Silk</option>
+              <option value="Denim">Denim</option>
+              <option value="Linen">Linen</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="scrapPrice">Price (₹, 0 = Free) *</label>
+            <input type="number" id="scrapPrice" min="0" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="scrapQuantity">Quantity / Weight *</label>
+          <input type="text" id="scrapQuantity" required />
+        </div>
+
+        <div class="field-group">
+          <label for="scrapDescription">Description *</label>
+          <textarea id="scrapDescription" required></textarea>
+        </div>
+
+        <div class="field-group">
+          <label>Photo (Optional)</label>
+          <div class="photo-dropzone" onclick="document.getElementById('scrapPhotoInput').click()">
+            <span id="photoPrompt">📷 Click to upload a photo</span>
+            <img id="photoPreview" class="photo-preview" alt="Uploaded preview" />
+          </div>
+          <input type="file" id="scrapPhotoInput" accept="image/*" style="display: none;" onchange="handlePhotoChange(event)" />
+        </div>
+
+        <button type="submit" class="btn-primary submit-listing-btn">Upload to Marketplace</button>
+
+        <div id="savedBanner" class="saved-banner">
+          ✓ Listing published to Marketplace.
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Checkout / Claim Modal -->
+  <div id="checkoutBackdrop" class="checkout-backdrop" onclick="closeCheckoutModal()">
+    <div class="checkout-modal" onclick="event.stopPropagation()">
+      <div class="checkout-header">
+        <h3 id="checkoutTitle">Complete Claim</h3>
+        <button type="button" class="close-sidebar-btn" onclick="closeCheckoutModal()">✕</button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-body" onsubmit="confirmCheckout(event)">
+        <div id="checkoutSummary" class="checkout-summary"></div>
+
+        <div id="paymentMethodGroup" class="field-group">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod">
+            <option value="UPI">UPI</option>
+            <option value="Debit / Credit Card">Debit / Credit Card</option>
+            <option value="Pay on Pickup">Pay on Pickup</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="pickupNote">Pickup / Delivery Note (Optional)</label>
+          <input type="text" id="pickupNote" />
+        </div>
+
+        <div class="checkout-actions">
+          <button type="button" class="btn-cancel" onclick="closeCheckoutModal()">Cancel</button>
+          <button type="submit" id="confirmCheckoutBtn" class="btn-primary">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'fabricycle_marketplace_clean';
+    let selectedMaterial = 'All';
+    let viewMode = 'active'; // 'active' | 'archive'
+    let uploadedPhotoData = '';
+
+    const activeUser = localStorage.getItem('fabriCycleUser') || 'Guest Creator';
+    const activePoints = localStorage.getItem('fabricycle_points') || '100';
+    document.getElementById('userName').textContent = activeUser;
+    document.getElementById('userInitial').textContent = activeUser.charAt(0).toUpperCase();
+    document.getElementById('userPoints').textContent = activePoints;
+
+    function setSidebarOpen(isOpen) {
+      const sidebar = document.getElementById('rightSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (isOpen) {
+        sidebar.classList.add('open');
+        overlay.classList.add('open');
+        document.getElementById('savedBanner').style.display = 'none';
+      } else {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setSidebarOpen(false);
+        closeCheckoutModal();
+      }
+    });
+
+    const queryParams = new URLSearchParams(window.location.search);
+    if (queryParams.get('action') === 'sell' || window.location.hash === '#list-scraps') {
+      setSidebarOpen(true);
+    }
+
+    function readListings() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeListings(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById('activeViewBtn').classList.toggle('active', mode === 'active');
+      document.getElementById('archiveViewBtn').classList.toggle('active', mode === 'archive');
+
+      if (mode === 'active') {
+        document.getElementById('sectionHeading').textContent = 'Explore Marketplace';
+        document.getElementById('sectionSubtext').textContent = 'Buy or claim fabric scraps listed by creators and workshops.';
+      } else {
+        document.getElementById('sectionHeading').textContent = 'Archived / Claimed Scraps';
+        document.getElementById('sectionSubtext').textContent = 'Scraps that have been bought or claimed are kept here out of the active catalog.';
+      }
+
+      renderMarketplace();
+    }
+
+    function handlePhotoChange(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedPhotoData = e.target.result;
+        const img = document.getElementById('photoPreview');
+        img.src = uploadedPhotoData;
+        img.style.display = 'inline-block';
+        document.getElementById('photoPrompt').textContent = 'Change photo';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitScrapListing(event) {
+      event.preventDefault();
+
+      const item = {
+        id: Date.now(),
+        title: document.getElementById('scrapTitle').value.trim(),
+        material: document.getElementById('scrapMaterial').value,
+        price: Number(document.getElementById('scrapPrice').value),
+        quantity: document.getElementById('scrapQuantity').value.trim(),
+        description: document.getElementById('scrapDescription').value.trim(),
+        seller: activeUser,
+        image: uploadedPhotoData,
+        archived: false,
+        claimedBy: '',
+        paymentMethod: '',
+        pickupNote: '',
+        archivedAt: ''
+      };
+
+      const updated = [item, ...readListings()];
+      writeListings(updated);
+
+      document.getElementById('listScrapForm').reset();
+      document.getElementById('photoPreview').style.display = 'none';
+      document.getElementById('photoPrompt').textContent = '📷 Click to upload a photo';
+      uploadedPhotoData = '';
+
+      document.getElementById('savedBanner').style.display = 'block';
+      setViewMode('active');
+      renderMarketplace();
+    }
+
+    function selectMaterial(material, buttonEl) {
+      selectedMaterial = material;
+      document.querySelectorAll('.filter-btn').forEach((btn) => btn.classList.remove('active'));
+      buttonEl.classList.add('active');
+      renderMarketplace();
+    }
+
+    let pendingCheckoutId = null;
+
+    function buyOrClaimListing(id) {
+      const items = readListings();
+      const item = items.find((entry) => entry.id === id);
+      if (!item || item.archived) return;
+
+      pendingCheckoutId = id;
+      const isFree = item.price === 0;
+
+      document.getElementById('checkoutTitle').textContent = isFree ? 'Claim Free Scrap' : 'Checkout Summary';
+      document.getElementById('paymentMethodGroup').style.display = isFree ? 'none' : 'flex';
+      document.getElementById('confirmCheckoutBtn').textContent = isFree ? 'Claim Scrap' : `Pay ₹${item.price}`;
+      document.getElementById('pickupNote').value = '';
+
+      document.getElementById('checkoutSummary').innerHTML = `
+        <div><strong>${item.title}</strong> (${item.material} · ${item.quantity})</div>
+        <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">
+          Seller: <strong>${item.seller}</strong>
+        </div>
+        <div class="checkout-total">
+          <span>Total</span>
+          <span>${isFree ? 'Free' : '₹' + item.price}</span>
+        </div>
+      `;
+
+      document.getElementById('checkoutBackdrop').classList.add('open');
+    }
+
+    function closeCheckoutModal() {
+      pendingCheckoutId = null;
+      document.getElementById('checkoutBackdrop').classList.remove('open');
+    }
+
+    function confirmCheckout(event) {
+      event.preventDefault();
+      if (pendingCheckoutId === null) return;
+
+      const items = readListings();
+      const target = items.find((entry) => entry.id === pendingCheckoutId);
+      if (target && !target.archived) {
+        const method = target.price === 0 ? 'Free Giveaway' : document.getElementById('paymentMethod').value;
+        target.archived = true;
+        target.claimedBy = activeUser;
+        target.paymentMethod = method;
+        target.pickupNote = document.getElementById('pickupNote').value.trim();
+        target.archivedAt = new Date().toLocaleDateString();
+        writeListings(items);
+      }
+
+      closeCheckoutModal();
+      renderMarketplace();
+    }
+
+    function restoreListing(id) {
+      const items = readListings();
+      const target = items.find((entry) => entry.id === id);
+      if (target) {
+        target.archived = false;
+        target.claimedBy = '';
+        target.paymentMethod = '';
+        target.pickupNote = '';
+        target.archivedAt = '';
+        writeListings(items);
+        renderMarketplace();
+      }
+    }
+
+    function deleteListing(id) {
+      const items = readListings();
+      const updated = items.filter((entry) => entry.id !== id);
+      writeListings(updated);
+      renderMarketplace();
+    }
+
+    function sortItems(items, sortMode) {
+      const copy = [...items];
+      if (sortMode === 'price-asc') {
+        return copy.sort((a, b) => Number(a.price) - Number(b.price));
+      }
+      if (sortMode === 'price-desc') {
+        return copy.sort((a, b) => Number(b.price) - Number(a.price));
+      }
+      return copy.sort((a, b) => Number(b.id) - Number(a.id));
+    }
+
+    function renderMarketplace() {
+      const grid = document.getElementById('listingsGrid');
+      const searchText = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortMode = document.getElementById('sortSelect').value;
+      const allItems = readListings();
+
+      const activeItems = allItems.filter((entry) => !entry.archived);
+      const archivedItems = allItems.filter((entry) => entry.archived);
+
+      document.getElementById('archiveCount').textContent = archivedItems.length;
+
+      const pool = viewMode === 'active' ? activeItems : archivedItems;
+      document.getElementById('listingCount').textContent =
+        `${pool.length} ${pool.length === 1 ? 'listing' : 'listings'}`;
+
+      const filteredItems = pool.filter((entry) => {
+        const matchesType =
+          selectedMaterial === 'All' ||
+          (selectedMaterial === 'Free' && Number(entry.price) === 0) ||
+          entry.material === selectedMaterial;
+        const matchesSearch =
+          !searchText ||
+          entry.title.toLowerCase().includes(searchText) ||
+          entry.description.toLowerCase().includes(searchText) ||
+          entry.material.toLowerCase().includes(searchText);
+        return matchesType && matchesSearch;
+      });
+
+      const visibleItems = sortItems(filteredItems, sortMode);
+
+      if (visibleItems.length === 0) {
+        const emptyText =
+          viewMode === 'active'
+            ? 'No active scraps match your current filter.'
+            : 'No claimed or archived scraps yet.';
+        grid.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
+        return;
+      }
+
+      grid.innerHTML = visibleItems
+        .map((entry) => {
+          const isArchived = Boolean(entry.archived);
+          return `
+            <article class="listing-card ${isArchived ? 'archived-card' : ''}">
+              ${entry.image ? `<img src="${entry.image}" alt="${entry.title}" class="listing-img" />` : ''}
+              <div class="listing-body">
+                <div class="listing-tags">
+                  <span class="tag-material">${entry.material}</span>
+                  <span class="tag-qty">${entry.quantity}</span>
+                  ${isArchived ? `<span class="tag-archived">Archived</span>` : ''}
+                </div>
+                <h3 class="listing-title">${entry.title}</h3>
+                <p class="listing-desc">${entry.description}</p>
+                <div class="listing-seller">
+                  Listed by <strong>${entry.seller}</strong>
+                  ${isArchived && entry.claimedBy ? ` · Claimed by <strong>${entry.claimedBy}</strong>` : ''}
+                </div>
+                ${
+                  isArchived
+                    ? `<div class="archive-meta">
+                         ${entry.paymentMethod ? `<div><strong>Method:</strong> ${entry.paymentMethod}</div>` : ''}
+                         ${entry.archivedAt ? `<div><strong>Date:</strong> ${entry.archivedAt}</div>` : ''}
+                         ${entry.pickupNote ? `<div><strong>Note:</strong> ${entry.pickupNote}</div>` : ''}
+                       </div>`
+                    : ''
+                }
+                <div class="listing-footer">
+                  <span class="listing-price">${Number(entry.price) === 0 ? 'Free' : '₹' + entry.price}</span>
+                  <div class="card-actions">
+                    ${
+                      !isArchived
+                        ? `<button type="button" class="btn-claim" onclick="buyOrClaimListing(${entry.id})">Buy / Claim</button>`
+                        : `<button type="button" class="btn-restore" onclick="restoreListing(${entry.id})">Move to Active</button>`
+                    }
+                    <button type="button" class="btn-delete" onclick="deleteListing(${entry.id})">Delete</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    renderMarketplace();
+  </script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FabriCycle - Home</title>
+  <style>
+    :root {
+      --parchment: #f1ede4;
+      --card-bg: #E8DEC8;
+      --input-bg: #F4EFE6;
+      --border-warm: #D4C5A9;
+      --primary-brown: #3E2723;
+      --terracotta: #7A3B2E;
+      --sage-green: #6C7A4A;
+      --text-main: #3E2723;
+      --text-muted: #795548;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--parchment);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .brand {
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--primary-brown);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--primary-brown);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.15s;
+    }
+
+    .nav-link:hover {
+      color: var(--terracotta);
+    }
+
+    /* Points Pill Button */
+    .points-pill {
+      background-color: var(--input-bg);
+      color: var(--primary-brown);
+      border: 1px solid var(--border-warm);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background 0.2s;
+    }
+
+    .points-pill:hover {
+      background-color: var(--border-warm);
+    }
+
+    /* Profile Mini-Popup UI */
+    .profile-dropdown-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-toggle-btn {
+      background-color: var(--input-bg);
+      color: var(--primary-brown);
+      border: 1px solid var(--border-warm);
+      padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .profile-toggle-btn:hover {
+      background-color: #E8DEC8;
+      border-color: var(--primary-brown);
+    }
+
+    .nav-mini-avatar {
+      width: 26px;
+      height: 26px;
+      background-color: var(--sage-green);
+      color: #FFF;
+      border-radius: 50%;
+      font-family: 'Georgia', serif;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chevron {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Solid Dropdown Card */
+    .profile-popup-card {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 12px);
+      width: 280px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 25px rgba(62, 39, 35, 0.22);
+      z-index: 1000;
+      text-align: left;
+
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+
+    .profile-popup-card.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .profile-popup-card::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      right: 22px;
+      width: 12px;
+      height: 12px;
+      background-color: var(--card-bg);
+      border-left: 1px solid var(--border-warm);
+      border-top: 1px solid var(--border-warm);
+      transform: rotate(45deg);
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-avatar {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      background-color: var(--sage-green);
+      color: #FFF;
+      font-size: 1.3rem;
+      font-family: 'Georgia', serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2px solid var(--input-bg);
+    }
+
+    .popup-user-meta h3 {
+      font-family: 'Georgia', serif;
+      font-size: 1.1rem;
+      color: var(--primary-brown);
+      margin-bottom: 0.2rem;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background-color: var(--input-bg);
+      color: var(--sage-green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-warm);
+    }
+
+    .popup-email {
+      font-size: 0.82rem;
+      color: var(--primary-brown);
+      opacity: 0.85;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-warm);
+      word-break: break-all;
+    }
+
+    /* Stats Grid */
+    .popup-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .stat-box {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 0.6rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-value {
+      font-family: 'Georgia', serif;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--primary-brown);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Quick Links */
+    .popup-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .popup-menu-item {
+      text-decoration: none;
+      color: var(--primary-brown);
+      background-color: rgba(244, 239, 230, 0.5);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .popup-menu-item:hover {
+      background-color: var(--input-bg);
+      color: var(--terracotta);
+    }
+
+    .btn-logout {
+      width: 100%;
+      background-color: var(--terracotta);
+      color: #FFF;
+      border: none;
+      padding: 0.6rem;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+
+    .btn-logout:hover {
+      background-color: var(--primary-brown);
+    }
+
+    /* Hero Section */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      background-color: var(--card-bg);
+      color: var(--sage-green);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-warm);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Georgia', serif;
+      font-size: 2.5rem;
+      color: var(--primary-brown);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-main, .btn-secondary {
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-main {
+      background-color: var(--terracotta);
+      color: #FFF;
+    }
+
+    .btn-main:hover {
+      background-color: var(--primary-brown);
+    }
+
+    .btn-secondary {
+      background-color: var(--card-bg);
+      color: var(--primary-brown);
+      border: 1px solid var(--border-warm);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border-warm);
+    }
+
+    /* Feature Highlights Strip */
+    .features-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 3rem 2rem;
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .feature-item {
+      background-color: var(--parchment);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-warm);
+    }
+
+    .feature-item h3 {
+      font-family: 'Georgia', serif;
+      font-size: 1.1rem;
+      color: var(--primary-brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      background-color: var(--primary-brown);
+      color: var(--parchment);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="home.html" class="brand">FabriCycle</a>
+    <div class="nav-links">
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="marketplace.html" class="nav-link">Marketplace</a>
+      <a href="community.html" class="nav-link">Community</a>
+  
+      <!-- Points Pill Button -->
+      <button class="points-pill" title="Your reward points">
+        ✨ <span id="userPoints">100</span> pts
+      </button>
+
+      <!-- Profile Mini-Popup Container -->
+      <div class="profile-dropdown-container">
+        <button class="profile-toggle-btn" onclick="toggleProfilePopup(event)">
+          <span class="nav-mini-avatar" id="navAvatarInitial">U</span>
+          <span id="navUserName">Profile</span>
+          <span class="chevron">▾</span>
+        </button>
+
+        <div class="profile-popup-card" id="profilePopup" onclick="event.stopPropagation()">
+          <div class="popup-header">
+            <div class="profile-avatar" id="avatarInitial">U</div>
+            <div class="popup-user-meta">
+              <h3 id="profileName">Guest Creator</h3>
+              <span class="role-badge">🌱 Upcycler</span>
+            </div>
+          </div>
+
+          <p class="popup-email" id="profileEmail">Member Account</p>
+
+          <div class="popup-stats">
+            <div class="stat-box">
+              <span class="stat-value" id="popupPoints">100</span>
+              <span class="stat-label">✨ Points</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" id="popupListings">0</span>
+              <span class="stat-label">🧵 Listings</span>
+            </div>
+          </div>
+
+          
+
+          <button class="btn-logout" onclick="logoutUser()">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="hero">
+    <span class="hero-tag">🌱 Sustainable Textile Circularity</span>
+    <h1>Give Tailoring Scraps & Waste Fabrics a Second Life</h1>
+    <p>FabriCycle connects local boutiques, fashion students, and independent creators with a marketplace for leftover textile rolls, offcuts, and deadstock materials.</p>
+   <div class="hero-actions">
+    <a href="marketplace.html" class="btn-main">Explore Marketplace</a>
+    <a href="marketplace.html?action=sell" class="btn-secondary">List Your Scraps</a>
+  </div>
+  </main>
+
+  <!-- Feature Highlights -->
+  <section class="features-strip">
+    <div class="feature-item">
+      <h3>♻️ Zero Landfill Waste</h3>
+      <p>Redirect unused fabric remnants from local workshops directly into creative hands.</p>
+    </div>
+    <div class="feature-item">
+      <h3>🧵 Verified Materials</h3>
+      <p>Browse by precise fiber types including organic cotton, handloom silk, and sturdy denim.</p>
+    </div>
+    <div class="feature-item">
+      <h3>🤝 Community Driven</h3>
+      <p>Empower local tailors and sustainable designers with affordable raw materials.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 FabriCycle. Connecting creators and sustainable textile communities everywhere.</p>
+  </footer>
+
+  <!-- Page Scripts -->
+  <script>
+    // Load profile details & points from localStorage
+    const savedUser = localStorage.getItem('fabriCycleUser') || "Guest Creator";
+    const userPoints = localStorage.getItem('fabricycle_points') || 100;
+    const userEmail = localStorage.getItem('fabriCycleEmail') || "Member Account";
+    const initial = savedUser.charAt(0).toUpperCase();
+
+    // Populate UI elements safely
+    if (document.getElementById('profileName')) {
+      document.getElementById('profileName').textContent = savedUser;
+      document.getElementById('navUserName').textContent = savedUser.split('@')[0]; // Shows first part of email or name
+      document.getElementById('avatarInitial').textContent = initial;
+      document.getElementById('navAvatarInitial').textContent = initial;
+      document.getElementById('popupPoints').textContent = userPoints;
+      document.getElementById('userPoints').textContent = userPoints;
+      document.getElementById('profileEmail').textContent = userEmail;
+    }
+
+    // Toggle profile mini-popup dropdown
+    function toggleProfilePopup(event) {
+      event.stopPropagation();
+      document.getElementById('profilePopup').classList.toggle('open');
+    }
+
+    // Close popup when clicking anywhere outside
+    window.addEventListener('click', function() {
+      const popup = document.getElementById('profilePopup');
+      if (popup && popup.classList.contains('open')) {
+        popup.classList.remove('open');
+      }
+    });
+
+    function logoutUser() {
+      localStorage.removeItem('fabriCycleUser');
+      localStorage.removeItem('fabriCycleEmail');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

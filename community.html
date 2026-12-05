@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FabriCycle - Scrap Community & Rewards</title>
+  <style>
+    :root {
+      --parchment: #f1ede4;
+      --bg-warm: #f1ede4;
+      --card-bg: #E8DEC8;
+      --input-bg: #F4EFE6;
+      --border-warm: #D4C5A9;
+      --primary-brown: #3E2723;
+      --terracotta: #7A3B2E;
+      --sage-green: #6C7A4A;
+      --text-main: #3E2723;
+      --text-muted: #795548;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- Smooth Entry Animations --- */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* --- Navigation Bar --- */
+    .navbar {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 1.2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      color: var(--primary-brown);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--primary-brown);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--terracotta);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    .points-pill {
+      background-color: var(--input-bg);
+      color: var(--primary-brown);
+      padding: 0.5rem 1.1rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border-warm);
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .points-pill:hover {
+      background-color: var(--parchment);
+      border-color: var(--primary-brown);
+    }
+
+    /* --- Main Container --- */
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Georgia', serif;
+      font-size: 2.4rem;
+      color: var(--primary-brown);
+      margin-bottom: 0.6rem;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* --- Post a Scrap Box --- */
+    .post-creator {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 14px rgba(62, 39, 35, 0.08);
+    }
+
+    .post-creator h2 {
+      font-family: 'Georgia', serif;
+      font-size: 1.35rem;
+      color: var(--primary-brown);
+      margin-bottom: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .upload-box {
+      background-color: var(--input-bg);
+      border: 2px dashed var(--border-warm);
+      border-radius: 10px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      cursor: pointer;
+      position: relative;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .previews-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .previews-grid img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-warm);
+    }
+
+    .post-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .post-inputs input, .post-inputs textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-warm);
+      border-radius: 8px;
+      background-color: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .post-inputs textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .btn-post {
+      background-color: var(--sage-green);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      align-self: flex-end;
+      transition: background 0.2s;
+    }
+
+    .btn-post:hover {
+      background-color: var(--primary-brown);
+    }
+
+    /* --- Community Feed Cards --- */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .scrap-card {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(62, 39, 35, 0.06);
+      animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .scrap-top {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      background-color: rgba(200, 160, 122, 0.28);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .scrap-images-container {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--card-bg);
+      justify-content: center;
+    }
+
+    .scrap-main-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .scrap-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .scrap-meta {
+      font-size: 0.82rem;
+      color: var(--terracotta);
+      font-weight: bold;
+      margin-bottom: 0.4rem;
+    }
+
+    .scrap-info h3 {
+      font-family: 'Georgia', serif;
+      font-size: 1.35rem;
+      color: var(--primary-brown);
+      margin-bottom: 0.6rem;
+    }
+
+    .scrap-info p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    /* --- Suggestions / Comment Section --- */
+    .suggestions-box {
+      padding: 1.5rem;
+    }
+
+    .suggestions-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--primary-brown);
+      margin-bottom: 1rem;
+    }
+
+    .suggestion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .suggestion-item {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .best-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background-color: var(--sage-green);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .suggestion-text {
+      font-size: 0.93rem;
+      line-height: 1.4;
+    }
+
+    .suggestion-author {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .upvote-btn {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-warm);
+      color: var(--primary-brown);
+      padding: 0.4rem 0.8rem;
+      border-radius: 18px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .upvote-btn:hover:not(:disabled), .upvote-btn.voted {
+      background-color: var(--sage-green);
+      color: #FFFFFF;
+      border-color: var(--sage-green);
+    }
+
+    .upvote-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .best-pick-btn {
+      background-color: transparent;
+      border: 1px solid var(--border-warm);
+      color: var(--primary-brown);
+      padding: 0.32rem 0.7rem;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .best-pick-btn:hover {
+      background-color: var(--sage-green);
+      color: #FFFFFF;
+      border-color: var(--sage-green);
+    }
+
+    .add-comment-row {
+      display: flex;
+      gap: 0.7rem;
+    }
+
+    .add-comment-row input {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border-warm);
+      border-radius: 20px;
+      background-color: var(--bg-warm);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .add-comment-row button {
+      background-color: var(--sage-green);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background-color 0.2s;
+    }
+
+    .add-comment-row button:hover {
+      background-color: #5a663d;
+    }
+
+    /* --- Spin Wheel Modal (Blurred Backdrop + Clean Card) --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.32);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .wheel-modal {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 2rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(62, 39, 35, 0.22);
+    }
+
+    .modal-backdrop.open .wheel-modal {
+      animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 0.9rem;
+      right: 1.1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-warm);
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--primary-brown);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+
+    .close-modal:hover {
+      background: var(--border-warm);
+    }
+
+    .wheel-modal h2 {
+      font-family: 'Georgia', serif;
+      font-size: 1.55rem;
+      color: var(--primary-brown);
+      margin-bottom: 0.45rem;
+    }
+
+    .wheel-modal p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin-bottom: 1.3rem;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      margin: 0 auto 1.4rem;
+      padding: 8px;
+      border-radius: 50%;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 6px 18px rgba(62, 39, 35, 0.12);
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 22px solid var(--terracotta);
+      z-index: 10;
+      filter: drop-shadow(0 2px 3px rgba(62, 39, 35, 0.25));
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.16, 0.99);
+      display: block;
+    }
+
+    .btn-spin {
+      background-color: var(--sage-green);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.75rem 1.8rem;
+      border-radius: 22px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-spin:hover:not(:disabled) {
+      background-color: #5a663d;
+      transform: translateY(-1px);
+    }
+
+    .btn-spin:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #spinResult {
+      margin-top: 1rem;
+      font-weight: bold;
+      color: var(--terracotta);
+      min-height: 1.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-warm);
+      margin-top: 3rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scrap-card,
+      .suggestion-item,
+      .modal-backdrop.open .wheel-modal {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .navbar { padding: 1rem 1.2rem; }
+      .form-grid, .scrap-top { grid-template-columns: 1fr; }
+    }
+
+    .delete-btn {
+      background-color: transparent;
+      border: 1px solid var(--border-warm);
+      color: var(--terracotta);
+      padding: 0.3rem 0.7rem;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .delete-btn:hover {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+      border-color: var(--terracotta);
+    }
+
+    .scrap-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .suggestion-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="home.html" class="brand">FabriCycle</a>
+    <div class="nav-links">
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="marketplace.html" class="nav-link">Marketplace</a>
+      <a href="community.html" class="nav-link active">Community</a>
+
+      <button class="points-pill" onclick="openWheelModal()" title="Click to spin the reward wheel!">
+        <span id="userPoints">90</span> points • Spin Wheel
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="page-header">
+      <h1>Scrap Idea & Upcycling Community</h1>
+      <p>Share photos of your leftover fabric scraps, suggest creative ways to reuse them, and earn points from upvotes to spin the reward wheel!</p>
+    </div>
+
+    <!-- Drop Waste Fabric Form -->
+    <section class="post-creator">
+      <h2>Drop Your Waste Fabric for Ideas</h2>
+      <form id="scrapForm" class="form-grid" onsubmit="createPost(event)">
+        <label class="upload-box" for="scrapImageInput">
+          <span id="uploadPlaceholder">📷 Click to upload fabric pictures (Multiple allowed)</span>
+          <div class="previews-grid" id="previewsContainer"></div>
+          <input type="file" id="scrapImageInput" accept="image/*" multiple style="display: none;" onchange="previewImages(event)" />
+        </label>
+
+        <div class="post-inputs">
+          <input type="text" id="scrapTitle" placeholder="Fabric title (e.g., Assorted Indigo Denim Offcuts)" required />
+          <textarea id="scrapDesc" placeholder="Describe the size, texture, weight, and quantity of your scraps..." required></textarea>
+          <button type="submit" class="btn-post">Post Scrap</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Community Feed -->
+    <section class="feed" id="communityFeed"></section>
+  </main>
+
+  <!-- Spin Wheel Modal -->
+  <div class="modal-backdrop" id="wheelModal" onclick="handleBackdropClick(event)">
+    <div class="wheel-modal">
+      <button class="close-modal" onclick="closeWheelModal()" aria-label="Close modal">&times;</button>
+      <h2>Community Reward Wheel</h2>
+      <p>Each spin costs <strong>50 points</strong>. Earn +10 points every time a suggestion gets upvoted!</p>
+
+      <div class="wheel-wrapper">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="300" height="300"></canvas>
+      </div>
+
+      <button class="btn-spin" id="spinBtn" onclick="spinWheel()">Spin Wheel (50 points)</button>
+      <div id="spinResult"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 FabriCycle. Connecting creators and sustainable textile communities everywhere.</p>
+  </footer>
+
+  <script>
+    let userPoints = parseInt(localStorage.getItem('fabricycle_points')) || 100;
+    const currentUsername = localStorage.getItem('fabriCycleUser') || "You";
+    const POINTS_PER_UPVOTE = 10;
+    const POINTS_FOR_BEST_SUGGESTION = 25;
+
+    const wheelRewards = [
+      "Reward 1",
+      "Reward 2",
+      "Reward 3",
+      "Reward 4",
+      "Reward 5",
+      "Reward 6"
+    ];
+    const wheelColors = ["#C8A07A", "#6C7A4A", "#7A3B2E", "#B59573", "#8D9B6A", "#9E5A4B"];
+
+    let posts = [];
+    let pendingImagesDataUrl = [];
+    let currentRotation = 0;
+
+    function updatePointsUI() {
+      document.getElementById('userPoints').textContent = userPoints;
+      localStorage.setItem('fabricycle_points', userPoints);
+      document.getElementById('spinBtn').disabled = userPoints < 50;
+    }
+
+    function previewImages(event) {
+      const files = event.target.files;
+      if (!files.length) return;
+
+      const container = document.getElementById('previewsContainer');
+      document.getElementById('uploadPlaceholder').style.display = 'none';
+
+      for (let file of files) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          pendingImagesDataUrl.push(e.target.result);
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          container.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function createPost(event) {
+      event.preventDefault();
+      const title = document.getElementById('scrapTitle').value.trim();
+      const desc = document.getElementById('scrapDesc').value.trim();
+      const fallbackImg = "https://images.unsplash.com/photo-1605289982774-9a6fef564df8?auto=format&fit=crop&w=600&q=80";
+
+      const imagesToUse = pendingImagesDataUrl.length > 0 ? [...pendingImagesDataUrl] : [fallbackImg];
+
+      const newPost = {
+        id: Date.now(),
+        author: currentUsername,
+        title,
+        desc,
+        images: imagesToUse,
+        bestSuggestionId: null,
+        suggestions: []
+      };
+
+      // 0 points for posting a scrap
+      posts.unshift(newPost);
+      document.getElementById('scrapForm').reset();
+      pendingImagesDataUrl = [];
+      document.getElementById('previewsContainer').innerHTML = "";
+      document.getElementById('uploadPlaceholder').style.display = 'block';
+      renderFeed();
+    }
+
+    function addSuggestion(postId) {
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const post = posts.find(p => p.id === postId);
+      if (post) {
+        // 0 points for submitting a suggestion; points come from upvotes or Best Suggestion
+        post.suggestions.push({
+          id: Date.now(),
+          author: currentUsername,
+          text,
+          votes: 0,
+          voted: false
+        });
+        input.value = "";
+        renderFeed();
+      }
+    }
+
+    function toggleUpvote(postId, suggestionId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      const suggestion = post.suggestions.find(s => s.id === suggestionId);
+      if (!suggestion) return;
+
+      if (suggestion.author === currentUsername) {
+        alert("You cannot upvote your own suggestion!");
+        return;
+      }
+
+      if (!suggestion.voted) {
+        suggestion.votes += 1;
+        suggestion.voted = true;
+        userPoints += POINTS_PER_UPVOTE;
+      } else {
+        suggestion.votes -= 1;
+        suggestion.voted = false;
+        userPoints = Math.max(0, userPoints - POINTS_PER_UPVOTE);
+      }
+
+      updatePointsUI();
+      renderFeed();
+    }
+
+    function markBestSuggestion(postId, suggestionId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post || post.author !== currentUsername) return;
+
+      const suggestion = post.suggestions.find(s => s.id === suggestionId);
+      if (!suggestion || suggestion.author === currentUsername) return;
+
+      if (post.bestSuggestionId === suggestionId) {
+        post.bestSuggestionId = null;
+        userPoints = Math.max(0, userPoints - POINTS_FOR_BEST_SUGGESTION);
+      } else {
+        if (post.bestSuggestionId !== null) {
+          userPoints = Math.max(0, userPoints - POINTS_FOR_BEST_SUGGESTION);
+        }
+        post.bestSuggestionId = suggestionId;
+        userPoints += POINTS_FOR_BEST_SUGGESTION;
+      }
+
+      updatePointsUI();
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('communityFeed');
+
+      if (posts.length === 0) {
+        feed.innerHTML = `<p style="text-align: center; color: var(--text-muted); font-size: 1rem; padding: 2rem;">No waste fabric dropped yet. Be the first to share your scraps above!</p>`;
+        return;
+      }
+
+      feed.innerHTML = posts.map(post => {
+        const mainImg = post.images[0];
+        const isOwnPost = post.author === currentUsername;
+
+        return `
+          <article class="scrap-card">
+            <div class="scrap-top">
+              <div class="scrap-images-container">
+                <img src="${mainImg}" alt="${post.title}" class="scrap-main-img" />
+              </div>
+              <div class="scrap-info">
+                <div class="scrap-header-row">
+                  <div class="scrap-meta">Posted by ${post.author} ${isOwnPost ? '(You)' : ''}</div>
+                  ${isOwnPost
+                    ? `<button type="button" class="delete-btn" onclick="deletePost(${post.id})">Delete Post</button>`
+                    : ''}
+                </div>
+                <h3>${post.title}</h3>
+                <p>${post.desc}</p>
+              </div>
+            </div>
+
+            <div class="suggestions-box">
+              <div class="suggestions-title">💡 Upcycling Suggestions (${post.suggestions.length})</div>
+              <div class="suggestion-list">
+                ${post.suggestions.length === 0
+                  ? `<p style="font-size: 0.88rem; color: var(--text-muted);">No suggestions yet. Be the first to share an idea!</p>`
+                  : post.suggestions
+                      .sort((a, b) => b.votes - a.votes)
+                      .map(s => {
+                        const isOwnComment = s.author === currentUsername;
+                        const isBest = post.bestSuggestionId === s.id;
+                        const canMarkBest = isOwnPost && !isOwnComment;
+
+                        return `
+                          <div class="suggestion-item">
+                            <div>
+                              ${isBest ? `<div class="best-badge">★ Best Suggestion</div>` : ''}
+                              <div class="suggestion-text">${s.text}</div>
+                              <div class="suggestion-author">Suggested by ${s.author} ${isOwnComment ? '(You)' : ''}</div>
+                            </div>
+                            <div class="suggestion-actions">
+                              <button class="upvote-btn ${s.voted ? 'voted' : ''}"
+                                      ${isOwnComment ? 'disabled title="You cannot upvote your own comment"' : ''}
+                                      onclick="toggleUpvote(${post.id}, ${s.id})">
+                                ▲ ${s.votes}
+                              </button>
+                              ${canMarkBest
+                                ? `<button type="button" class="best-pick-btn" onclick="markBestSuggestion(${post.id}, ${s.id})">
+                                     ${isBest ? 'Unmark Best' : 'Mark Best (+25)'}
+                                   </button>`
+                                : ''}
+                              ${isOwnComment
+                                ? `<button type="button" class="delete-btn" onclick="deleteSuggestion(${post.id}, ${s.id})" title="Delete your suggestion">Delete</button>`
+                                : ''}
+                            </div>
+                          </div>
+                        `;
+                      }).join('')
+                }
+              </div>
+
+              <div class="add-comment-row">
+                <input type="text" id="comment-input-${post.id}" placeholder="Suggest something to make with these scraps..." onkeydown="if(event.key==='Enter') addSuggestion(${post.id})" />
+                <button type="button" onclick="addSuggestion(${post.id})">Suggest</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function drawWheel() {
+      const canvas = document.getElementById('wheelCanvas');
+      const ctx = canvas.getContext('2d');
+      const numSegments = wheelRewards.length;
+      const arcSize = (2 * Math.PI) / numSegments;
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const radius = centerX - 2;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < numSegments; i++) {
+        const angle = i * arcSize;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, angle, angle + arcSize);
+        ctx.fillStyle = wheelColors[i % wheelColors.length];
+        ctx.fill();
+        ctx.strokeStyle = "#F4EFE6";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(angle + arcSize / 2);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText(wheelRewards[i], radius * 0.62, 0);
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 18, 0, 2 * Math.PI);
+      ctx.fillStyle = "#F4EFE6";
+      ctx.fill();
+      ctx.strokeStyle = "#D4C5A9";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 6, 0, 2 * Math.PI);
+      ctx.fillStyle = "#3E2723";
+      ctx.fill();
+    }
+
+    function openWheelModal() {
+      document.getElementById('spinResult').textContent = "";
+      document.getElementById('wheelModal').classList.add('open');
+      drawWheel();
+      updatePointsUI();
+    }
+
+    function closeWheelModal() {
+      document.getElementById('wheelModal').classList.remove('open');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'wheelModal') {
+        closeWheelModal();
+      }
+    }
+
+    function spinWheel() {
+      if (userPoints < 50) return;
+
+      userPoints -= 50;
+      updatePointsUI();
+
+      const spinBtn = document.getElementById('spinBtn');
+      const resultDiv = document.getElementById('spinResult');
+      spinBtn.disabled = true;
+      resultDiv.textContent = "Spinning...";
+
+      const extraSpins = 5 * 360;
+      const randomDegree = Math.floor(Math.random() * 360);
+      currentRotation += extraSpins + randomDegree;
+
+      const canvas = document.getElementById('wheelCanvas');
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        const normalizedDeg = (360 - (currentRotation % 360) + 270) % 360;
+        const segmentAngle = 360 / wheelRewards.length;
+        const winningIndex = Math.floor(normalizedDeg / segmentAngle);
+        resultDiv.textContent = `🎉 You landed on: ${wheelRewards[winningIndex]}!`;
+        updatePointsUI();
+      }, 4000);
+    }
+
+    function deletePost(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+
+      if (post.author !== currentUsername) {
+        alert("You can only delete your own posts.");
+        return;
+      }
+
+      posts = posts.filter(p => p.id !== postId);
+      renderFeed();
+    }
+
+    function deleteSuggestion(postId, suggestionId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const suggestion = post.suggestions.find(s => s.id === suggestionId);
+      if (!suggestion) return;
+
+      if (suggestion.author !== currentUsername) {
+        alert("You can only delete your own suggestions.");
+        return;
+      }
+
+      let pointsToRefund = 0;
+      if (suggestion.voted) {
+        pointsToRefund += POINTS_PER_UPVOTE;
+      }
+      if (post.bestSuggestionId === suggestionId) {
+        pointsToRefund += POINTS_FOR_BEST_SUGGESTION;
+        post.bestSuggestionId = null;
+      }
+
+      if (pointsToRefund > 0) {
+        userPoints = Math.max(0, userPoints - pointsToRefund);
+        updatePointsUI();
+      }
+
+      post.suggestions = post.suggestions.filter(s => s.id !== suggestionId);
+      renderFeed();
+    }
+
+    updatePointsUI();
+    renderFeed();
+  </script>
+</body>
+</html>

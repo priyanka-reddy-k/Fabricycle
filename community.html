@@ -740,6 +740,33 @@
       document.getElementById('spinBtn').disabled = userPoints < 50;
     }
 
+    function syncUserPointsFromStorage() {
+      const activeUser = localStorage.getItem('fabriCycleUser') || "You";
+      pointsByUser = JSON.parse(localStorage.getItem(POINTS_MAP_KEY) || '{}');
+      if (typeof pointsByUser[activeUser] !== 'number') {
+        const legacyPoints = parseInt(localStorage.getItem('fabricycle_points'), 10);
+        pointsByUser[activeUser] = Number.isNaN(legacyPoints) ? 100 : legacyPoints;
+      }
+      userPoints = pointsByUser[activeUser];
+      document.getElementById('userPoints').textContent = userPoints;
+      document.getElementById('spinBtn').disabled = userPoints < 50;
+    }
+
+    window.addEventListener('storage', function (event) {
+      if (event.key === POINTS_MAP_KEY || event.key === 'fabricycle_points' || event.key === 'fabriCycleUser') {
+        syncUserPointsFromStorage();
+        renderFeed();
+      }
+      if (event.key === COMMUNITY_STORAGE_KEY) {
+        posts = JSON.parse(localStorage.getItem(COMMUNITY_STORAGE_KEY) || '[]');
+        renderFeed();
+      }
+    });
+
+    window.addEventListener('focus', function () {
+      syncUserPointsFromStorage();
+    });
+
     function previewImages(event) {
       const files = event.target.files;
       if (!files.length) return;

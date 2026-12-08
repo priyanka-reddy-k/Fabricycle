@@ -700,13 +700,22 @@
       pointsByUser[currentUsername] = Number.isNaN(legacyPoints) ? 100 : legacyPoints;
     }
     let userPoints = pointsByUser[currentUsername];
-
-   const wheelRewards = [
-  "Reward 1",
-  "Reward 2",
-  "Reward 3"
+const wheelRewards = [
+  {
+    label: "10% Off Scrap Claim",
+    detail: "Unlocked 10% off your next marketplace fabric scrap claim!"
+  },
+  {
+    label: "Spotlight Scrap Post",
+    detail: "Unlocked spotlight visibility for one of your community scrap posts!"
+  },
+  {
+    label: "Early Access Pass",
+    detail: "Unlocked early access to new fabric offcut & scrap drops!"
+  }
 ];
 const wheelColors = ["#C8A07A", "#6C7A4A", "#7A3B2E"];
+
     let posts = JSON.parse(localStorage.getItem(COMMUNITY_STORAGE_KEY) || '[]');
     let pendingImagesDataUrl = [];
     let currentRotation = 0;

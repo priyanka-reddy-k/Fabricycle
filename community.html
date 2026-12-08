@@ -701,16 +701,12 @@
     }
     let userPoints = pointsByUser[currentUsername];
 
-    const wheelRewards = [
-      "Reward 1",
-      "Reward 2",
-      "Reward 3",
-      "Reward 4",
-      "Reward 5",
-      "Reward 6"
-    ];
-    const wheelColors = ["#C8A07A", "#6C7A4A", "#7A3B2E", "#B59573", "#8D9B6A", "#9E5A4B"];
-
+   const wheelRewards = [
+  "Reward 1",
+  "Reward 2",
+  "Reward 3"
+];
+const wheelColors = ["#C8A07A", "#6C7A4A", "#7A3B2E"];
     let posts = JSON.parse(localStorage.getItem(COMMUNITY_STORAGE_KEY) || '[]');
     let pendingImagesDataUrl = [];
     let currentRotation = 0;

@@ -57,65 +57,71 @@
     }
 
     /* --- Navigation Bar --- */
-    .navbar {
-      background-color: var(--card-bg);
-      border-bottom: 1px solid var(--border-warm);
-      padding: 1.2rem 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+.navbar {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-warm);
+  padding: 1.2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
 
-    .brand {
-      font-family: 'Georgia', serif;
-      font-size: 1.8rem;
-      color: var(--primary-brown);
-      font-weight: bold;
-      text-decoration: none;
-    }
+.brand {
+  font-family: 'Georgia', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-brown);
+  text-decoration: none;
+  line-height: 1.1;
+}
 
-    .nav-links {
-      display: flex;
-      gap: 1.8rem;
-      align-items: center;
-    }
+.nav-links {
+  display: flex;
+  gap: 1.8rem;
+  align-items: center;
+}
 
-    .nav-link {
-      color: var(--primary-brown);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
+.nav-link {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--primary-brown);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: color 0.2s;
+}
 
-    .nav-link:hover, .nav-link.active {
-      color: var(--terracotta);
-      text-decoration: underline;
-      text-underline-offset: 6px;
-    }
+.nav-link:hover,
+.nav-link.active {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
 
-    .points-pill {
-      background-color: var(--input-bg);
-      color: var(--primary-brown);
-      padding: 0.5rem 1.1rem;
-      border-radius: 20px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      border: 1px solid var(--border-warm);
-      transition: background-color 0.2s, border-color 0.2s;
-    }
+.points-pill {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--input-bg);
+  color: var(--primary-brown);
+  padding: 0.5rem 1.1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-warm);
+  transition: background-color 0.2s, border-color 0.2s;
+}
 
-    .points-pill:hover {
-      background-color: var(--parchment);
-      border-color: var(--primary-brown);
-    }
+.points-pill:hover {
+  background-color: var(--parchment);
+  border-color: var(--primary-brown);
+}
 
     /* --- Main Container --- */
     .container {
